@@ -7,6 +7,8 @@ import TeamBuilder from './components/TeamBuilder'
 import Leaderboard from './components/Leaderboard'
 import Navbar from './components/Navbar'
 import './App.css'
+import API_URL from './utils/api.js';
+console.log(API_URL);
 
 const socket = io(import.meta.env.VITE_API_URL || 'http://localhost:5000')
 
@@ -38,6 +40,7 @@ function App() {
     setIsAdmin(user.isAdmin || false)
     localStorage.setItem('fantasyUser', JSON.stringify(user))
   }
+  
 
   const handleLogout = () => {
     setCurrentUser(null)
