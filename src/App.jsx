@@ -10,7 +10,7 @@ import './App.css'
 import API_URL from './utils/api.js';
 console.log(API_URL);
 // App.jsx
-const SOCKET_URL = import.meta.env.VITE_API_URL || 'https://your-railway-app-name.up.railway.app';
+const SOCKET_URL = import.meta.env.VITE_API_URL || 'https://fantasyleague-backend-production-b60e.up.railway.app';
 const socket = io(SOCKET_URL, {
   transports: ['websocket', 'polling'],
   withCredentials: true
