@@ -10,12 +10,18 @@ import './App.css'
 import API_URL from './utils/api.js';
 console.log(API_URL);
 // App.jsx
-const SOCKET_URL = import.meta.env.VITE_API_URL || 'https://fantasyleague-backend-production-b60e.up.railway.app';
-const socket = io(SOCKET_URL, {
-  transports: ['websocket', 'polling'],
-  withCredentials: true
-});
 
+// App.jsx
+const SOCKET_URL = import.meta.env.VITE_API_URL || 'https://fantasyleague-backend-production-b60e.up.railway.app';
+
+const socket = io(SOCKET_URL, {
+  // Start with polling - this is much more reliable on Vercel/Railway
+  transports: ['polling', 'websocket'], 
+  withCredentials: true,
+  autoConnect: true,
+  reconnection: true,
+  reconnectionAttempts: 5
+});
 function App() {
   const [currentUser, setCurrentUser] = useState(null)
   const [isAdmin, setIsAdmin] = useState(false)
