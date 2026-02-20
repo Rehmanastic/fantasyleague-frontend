@@ -9,8 +9,12 @@ import Navbar from './components/Navbar'
 import './App.css'
 import API_URL from './utils/api.js';
 console.log(API_URL);
-
-const socket = io(import.meta.env.VITE_API_URL || 'http://localhost:5000')
+// App.jsx
+const SOCKET_URL = import.meta.env.VITE_API_URL || 'https://your-railway-app-name.up.railway.app';
+const socket = io(SOCKET_URL, {
+  transports: ['websocket', 'polling'],
+  withCredentials: true
+});
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null)
